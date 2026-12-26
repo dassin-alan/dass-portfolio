@@ -1,0 +1,2098 @@
+/* Editorial reader & interactive exhibits stylesheet.
+ * Strictly scoped to .dw-reader and .dw-progress.
+ * Designed for both valley edition (cream paper) and flat edition (light + html[data-theme="dark"]).
+ */
+
+/* ==========================================================================
+   Reading Progress Bar (.dw-progress > i inside host sticky top bar)
+   ========================================================================== */
+
+.dw-progress {
+  --dw-prog-track: rgba(20, 83, 73, 0.12);
+  --dw-prog-a: #166558;
+  --dw-prog-b: #d66026;
+  display: block;
+  width: 100%;
+  height: 3px;
+  overflow: hidden;
+  background: var(--dw-prog-track);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.dw-progress > i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--dw-prog-a), var(--dw-prog-b));
+  border-radius: inherit;
+  transition: width 0.08s linear;
+}
+
+html[data-theme="dark"] .dw-progress {
+  --dw-prog-track: rgba(130, 198, 186, 0.16);
+  --dw-prog-a: #49c2ac;
+  --dw-prog-b: #f29052;
+}
+
+/* ==========================================================================
+   Design Tokens (.dw-reader light default & dark theme)
+   ========================================================================== */
+
+.dw-reader {
+  --dw-bg: #fffcf5;
+  --dw-surface: #f3f6ef;
+  --dw-surface-warm: #fbf5e8;
+  --dw-card: #fffefa;
+  --dw-ink: #1c2f33;
+  --dw-ink-soft: #4c6266;
+  --dw-ink-dim: #667b7f;
+  --dw-pine: #15594e;
+  --dw-pine-deep: #0f423a;
+  --dw-pine-tint: rgba(21, 89, 78, 0.10);
+  --dw-orange: #c9511e;
+  --dw-orange-deep: #a63d12;
+  --dw-orange-tint: rgba(201, 81, 30, 0.12);
+  --dw-border: #dce3d8;
+  --dw-border-strong: #c2cec4;
+  --dw-shadow: 0 2px 10px rgba(18, 44, 42, 0.05);
+  --dw-radius: 16px;
+  --dw-radius-sm: 10px;
+  --dw-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* SVG illustration tokens */
+  --dw-art-sky-a: #f9f4e6;
+  --dw-art-sky-b: #edf4ec;
+  --dw-art-card: #fffefa;
+  --dw-art-grid: #d7e2da;
+  --dw-art-border: #cad6cd;
+  --dw-art-track: #e6eee8;
+  --dw-art-pine: #176256;
+  --dw-art-pine-soft: #9ac5bc;
+  --dw-art-orange: #c9511e;
+  --dw-art-muted: #7b9094;
+  --dw-art-ink: #1b2f33;
+  --dw-art-ink-soft: #51686c;
+
+  container-type: inline-size;
+  color: var(--dw-ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.92;
+  letter-spacing: 0.012em;
+  text-align: left;
+  user-select: text;
+  -webkit-user-select: text;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html[data-theme="dark"] .dw-reader {
+  --dw-bg: #121821;
+  --dw-surface: #18232d;
+  --dw-surface-warm: #1d252e;
+  --dw-card: #151e28;
+  --dw-ink: #eaf0ed;
+  --dw-ink-soft: #b2c2c6;
+  --dw-ink-dim: #8da0a7;
+  --dw-pine: #4ac4ae;
+  --dw-pine-deep: #6ad7c3;
+  --dw-pine-tint: rgba(74, 196, 174, 0.14);
+  --dw-orange: #f18d4e;
+  --dw-orange-deep: #ffab73;
+  --dw-orange-tint: rgba(241, 141, 78, 0.16);
+  --dw-border: #2a3946;
+  --dw-border-strong: #394d5d;
+  --dw-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+
+  --dw-art-sky-a: #18232e;
+  --dw-art-sky-b: #142228;
+  --dw-art-card: #1c2935;
+  --dw-art-grid: #2a3c48;
+  --dw-art-border: #364b59;
+  --dw-art-track: #243440;
+  --dw-art-pine: #53c7b2;
+  --dw-art-pine-soft: #2e6d64;
+  --dw-art-orange: #f18d4e;
+  --dw-art-muted: #7f97a0;
+  --dw-art-ink: #eef4f1;
+  --dw-art-ink-soft: #a9bcc1;
+}
+
+/* ==========================================================================
+   Host Conflict Neutralization (town/style.css + src/style.css)
+   ========================================================================== */
+
+.dw-reader *,
+.dw-reader *::before,
+.dw-reader *::after {
+  box-sizing: border-box;
+}
+
+/* Neutralize town/style.css global `svg { width:21px; height:21px; stroke:currentColor }` */
+.dw-reader svg.dw-art,
+.dw-reader svg.dw-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  flex: initial;
+  fill: none;
+  stroke: none;
+  stroke-width: 0;
+  pointer-events: auto;
+}
+
+.dw-reader button {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.35;
+  text-align: center;
+  border-radius: var(--dw-radius-sm);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+/* Prevent town/style.css global button:hover { translate: 0 -2px } hop */
+@media (hover: hover) {
+  .dw-reader button:hover,
+  .dw-reader button:active {
+    translate: none;
+  }
+}
+
+.dw-reader :is(button, input, [tabindex="-1"]):focus-visible {
+  outline: 2.5px solid var(--dw-orange);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Hero Header & Bespoke Artwork
+   ========================================================================== */
+
+.dw-hero {
+  margin-bottom: 24px;
+}
+
+.dw-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.dw-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--dw-pine-tint);
+  color: var(--dw-pine);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.dw-sep {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--dw-border-strong);
+}
+
+.dw-proj-name {
+  font-family: Grotesk, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--dw-ink-soft);
+  letter-spacing: -0.01em;
+}
+
+.dw-reader .dw-try {
+  color: var(--dw-pine);
+  margin-left: auto;
+  padding: 8px 0 8px 6px;
+  font-size: 13px;
+}
+.dw-reader .dw-try:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader h1#entry-title.dw-title,
+.dw-reader h1#entry-title.dw-title {
+  margin: 0 0 14px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 4.6cqi, 34px);
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: var(--dw-ink);
+  text-wrap: balance;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader p.dw-deck,
+.dw-reader p.dw-deck {
+  margin: 0 0 12px;
+  font-size: clamp(15.5px, 2.8cqi, 18px);
+  line-height: 1.72;
+  color: var(--dw-ink-soft);
+  text-wrap: pretty;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader p.dw-meta,
+.dw-reader p.dw-meta {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dw-ink-dim);
+}
+
+.dw-hero-art {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--dw-radius);
+  background: var(--dw-surface-warm);
+  border: 1px solid var(--dw-border);
+  box-shadow: var(--dw-shadow);
+}
+
+.dw-hero-art svg.dw-art {
+  border-radius: 10px;
+}
+
+.dw-hero-art figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--dw-ink-dim);
+}
+.dw-art-window { overflow-x: auto; border-radius: 10px; }
+.dw-reader .dw-art-window.is-large svg.dw-art { width: 850px; max-width: none; }
+.dw-reader .dw-enlarge {
+  color: var(--dw-pine);
+  padding: 4px 6px;
+  min-height: 36px;
+  background: var(--dw-pine-tint);
+  flex: none;
+  font-size: 12px;
+}
+.dw-art-window:focus-visible { outline: 2px solid var(--dw-pine); }
+
+/* ==========================================================================
+   Chapter Navigation (.dw-toc)
+   ========================================================================== */
+
+.dw-toc {
+  margin: 0 0 28px;
+  padding: 14px 16px;
+  border-radius: var(--dw-radius);
+  background: var(--dw-surface);
+  border: 1px solid var(--dw-border);
+}
+
+.dw-toc-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--dw-pine);
+}
+
+.dw-toc-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dw-toc-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--dw-border);
+  border-radius: 999px;
+  background: var(--dw-card);
+  color: var(--dw-ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  max-width: 100%;
+}
+
+.dw-toc-btn em {
+  font-style: normal;
+  font-family: var(--dw-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dw-orange);
+  flex: none;
+}
+
+.dw-toc-btn span {
+  overflow-wrap: anywhere;
+}
+
+.dw-toc-btn:hover {
+  border-color: var(--dw-pine);
+  color: var(--dw-pine);
+}
+
+.dw-toc-btn[aria-current="true"] {
+  background: var(--dw-pine);
+  border-color: var(--dw-pine);
+  color: #fffdf7;
+}
+
+.dw-toc-btn[aria-current="true"] em {
+  color: #ffd79a;
+}
+
+html[data-theme="dark"] .dw-toc-btn[aria-current="true"] {
+  background: var(--dw-pine);
+  color: #0e1a1b;
+}
+
+html[data-theme="dark"] .dw-toc-btn[aria-current="true"] em {
+  color: #0e1a1b;
+}
+
+/* ==========================================================================
+   Long-form Editorial Body Typography
+   ========================================================================== */
+
+.dw-body {
+  display: block;
+}
+
+.dw-intro {
+  margin-bottom: 10px;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader p.dw-lead,
+.dw-reader p.dw-lead {
+  margin: 0 0 1.25em;
+  font-size: clamp(16px, 2.7cqi, 17.5px);
+  line-height: 1.92;
+  color: var(--dw-ink);
+  text-wrap: pretty;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader p.dw-p,
+.dw-reader p.dw-p {
+  margin: 0 0 1.15em;
+  font-size: inherit;
+  line-height: 1.92;
+  color: var(--dw-ink);
+  text-wrap: pretty;
+}
+
+.dw-section {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--dw-border);
+}
+
+.dw-section:first-of-type {
+  margin-top: 22px;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader h2.dw-sec-head,
+.dw-reader h2.dw-sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 16px;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: clamp(19px, 3.4cqi, 23px);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  color: var(--dw-pine-deep);
+  scroll-margin-top: 76px;
+  text-wrap: balance;
+}
+
+html[data-theme="dark"] :is(#article, #inside, dialog[data-reader]) .dw-reader h2.dw-sec-head,
+html[data-theme="dark"] .dw-reader h2.dw-sec-head {
+  color: var(--dw-ink);
+}
+
+.dw-sec-num {
+  flex: none;
+  font-family: var(--dw-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dw-orange);
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--dw-orange-tint);
+  transform: translateY(-1px);
+}
+
+.dw-quote {
+  margin: 18px 0 20px;
+  padding: 14px 18px;
+  border-left: 3.5px solid var(--dw-orange);
+  border-radius: 0 var(--dw-radius-sm) var(--dw-radius-sm) 0;
+  background: var(--dw-surface-warm);
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader .dw-quote p,
+.dw-reader .dw-quote p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--dw-ink);
+}
+
+/* ==========================================================================
+   Shared Interactive Experiment Shell (.dw-demo)
+   ========================================================================== */
+
+.dw-demo {
+  margin: 22px 0 10px;
+  padding: 18px;
+  border-radius: var(--dw-radius);
+  background: var(--dw-surface);
+  border: 1px solid var(--dw-border);
+  box-shadow: var(--dw-shadow);
+  font-size: 14.5px;
+  line-height: 1.62;
+  letter-spacing: 0;
+}
+
+.dw-demo-compact {
+  background: var(--dw-surface-warm);
+}
+
+.dw-demo-head {
+  margin-bottom: 14px;
+}
+
+.dw-demo-kicker {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--dw-orange);
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader h3.dw-demo-title,
+.dw-reader h3.dw-demo-title {
+  margin: 0;
+  font-size: clamp(16px, 2.8cqi, 18px);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--dw-ink);
+  text-wrap: balance;
+}
+
+.dw-demo-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dw-ink-soft);
+}
+
+.dw-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--dw-pine-tint);
+  color: var(--dw-pine);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dw-seg,
+.dw-actions,
+.dw-p5-presets,
+.dw-p3-scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+
+.dw-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--dw-border-strong);
+  background: var(--dw-card);
+  color: var(--dw-ink);
+  font-size: 13px;
+}
+
+.dw-chip:hover {
+  border-color: var(--dw-pine);
+  color: var(--dw-pine);
+}
+
+.dw-chip[aria-pressed="true"] {
+  background: var(--dw-pine);
+  border-color: var(--dw-pine);
+  color: #fffef9;
+}
+
+html[data-theme="dark"] .dw-chip[aria-pressed="true"] {
+  color: #0e1a1b;
+}
+
+.dw-btn-primary {
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid var(--dw-pine);
+  background: var(--dw-pine);
+  color: #fffef9;
+  font-size: 13.5px;
+}
+
+.dw-btn-primary:hover:not(:disabled) {
+  background: var(--dw-pine-deep);
+  border-color: var(--dw-pine-deep);
+}
+
+html[data-theme="dark"] .dw-btn-primary {
+  color: #0d1a1b;
+}
+
+.dw-btn-soft {
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid var(--dw-border-strong);
+  background: var(--dw-card);
+  color: var(--dw-ink);
+  font-size: 13px;
+}
+
+.dw-btn-soft:hover:not(:disabled) {
+  border-color: var(--dw-pine);
+  color: var(--dw-pine);
+}
+
+.dw-btn-warn {
+  min-height: 38px;
+  padding: 7px 14px;
+  border: 1px solid var(--dw-orange);
+  background: var(--dw-orange-tint);
+  color: var(--dw-orange-deep);
+  font-size: 13.5px;
+}
+
+html[data-theme="dark"] .dw-btn-warn {
+  color: var(--dw-orange-deep);
+}
+
+.dw-btn-warn:hover:not(:disabled) {
+  background: var(--dw-orange);
+  color: #fff;
+}
+
+.dw-btn-ghost {
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px dashed var(--dw-border-strong);
+  background: transparent;
+  color: var(--dw-ink-soft);
+  font-size: 12.5px;
+}
+
+.dw-btn-ghost:hover:not(:disabled) {
+  border-style: solid;
+  border-color: var(--dw-pine);
+  color: var(--dw-pine);
+}
+
+.dw-reader button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Range scrubber */
+.dw-scrub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+}
+
+.dw-scrub-lbl {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dw-ink-soft);
+}
+
+.dw-scrub input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 60px;
+  height: 28px;
+  margin: 0;
+  accent-color: var(--dw-orange);
+  cursor: ew-resize;
+}
+
+.dw-scrub b {
+  flex: none;
+  min-width: 4.4em;
+  text-align: right;
+  font-family: var(--dw-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  color: var(--dw-pine);
+}
+
+/* Output feedback box */
+.dw-out {
+  display: block;
+  margin-top: 12px;
+  padding: 11px 13px;
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+  border-left: 3.5px solid var(--dw-pine);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--dw-ink);
+  min-height: 3.2em;
+}
+
+.dw-out.is-ok {
+  border-left-color: #167a63;
+  background: color-mix(in srgb, #167a63 8%, var(--dw-card));
+}
+
+.dw-out.is-warn {
+  border-left-color: var(--dw-orange);
+  background: color-mix(in srgb, var(--dw-orange) 9%, var(--dw-card));
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader p.dw-demo-note,
+.dw-reader p.dw-demo-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dw-ink-dim);
+}
+
+/* Tables inside demos */
+.dw-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin-top: 10px;
+  border-radius: var(--dw-radius-sm);
+  border: 1px solid var(--dw-border);
+  background: var(--dw-card);
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table,
+.dw-reader table.dw-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table th,
+:is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table td,
+.dw-reader table.dw-table th,
+.dw-reader table.dw-table td {
+  padding: 8px 10px;
+  border: 0;
+  border-bottom: 1px solid var(--dw-border);
+  text-align: left;
+  color: var(--dw-ink);
+  background: transparent;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table thead th,
+.dw-reader table.dw-table thead th {
+  background: var(--dw-surface);
+  font-weight: 700;
+  color: var(--dw-ink-soft);
+  font-size: 12px;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table tr:last-child td,
+:is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table tr:last-child th {
+  border-bottom: 0;
+}
+
+.dw-reader table.dw-table tr.is-top td {
+  background: var(--dw-pine-tint);
+  font-weight: 600;
+}
+
+.dw-reader table.dw-table td.dw-muted {
+  color: var(--dw-ink-dim);
+}
+
+/* ==========================================================================
+   p0 · 2D-MatPilot Crystal + Filter & Swapped-Value Check
+   ========================================================================== */
+
+.dw-p0-stage {
+  display: grid;
+  gap: 14px;
+}
+
+.dw-p0-canvas-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--dw-border);
+  background: #122c30;
+}
+
+.dw-p0-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 280;
+  cursor: grab;
+  touch-action: none;
+}
+
+.dw-p0-canvas:active {
+  cursor: grabbing;
+}
+
+.dw-p0-canvas-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--dw-card);
+  border-top: 1px solid var(--dw-border);
+}
+
+.dw-p0-filter {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+}
+
+.dw-p0-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.dw-p0-guard {
+  font-size: 12.5px;
+  color: var(--dw-ink-soft);
+}
+
+.dw-p0-empty {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-surface-warm);
+  border: 1px dashed var(--dw-orange);
+}
+
+.dw-p0-empty strong {
+  display: block;
+  color: var(--dw-orange-deep);
+  margin-bottom: 4px;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader .dw-p0-empty p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--dw-ink-soft);
+}
+
+.dw-pill-keep {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--dw-pine-tint);
+  color: var(--dw-pine);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dw-ref {
+  font-family: var(--dw-mono);
+  font-size: 11.5px;
+  color: var(--dw-pine);
+  font-weight: 700;
+}
+
+.dw-check-table code {
+  font-family: var(--dw-mono);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--dw-surface);
+}
+
+.dw-demo.is-traced [data-dw-cell="src-a"],
+.dw-demo.is-traced [data-dw-cell="src-b"] {
+  background: var(--dw-pine-tint);
+}
+
+.dw-demo.is-traced [data-dw-cell="ans-a"],
+.dw-demo.is-traced [data-dw-cell="ans-b"] {
+  background: var(--dw-orange-tint);
+}
+
+.dw-demo-compact .dw-actions {
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   p1 · AIMangaWorkbench Valley Cable-Car Screening Comparison
+   ========================================================================== */
+
+.dw-reader :is([data-demo="p1"], [data-demo-extra="p6-turn2"]) button {
+  min-block-size: 44px;
+  min-inline-size: 0;
+}
+
+.dw-p1-steps, .dw-p1-versions, .dw-sort-rounds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dw-p1-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+
+.dw-p1-stage {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--dw-border);
+  background: #1d4042;
+  scroll-margin-top: 70px;
+}
+
+.dw-p1-sketch,
+[data-dw-view="board"] :is(.dw-p1-view, .dw-p1-tracks, .dw-p1-versions),
+[data-dw-view="print"] :is(.dw-p1-tracks, .dw-p1-versions) {
+  display: none;
+}
+
+[data-dw-view="board"] .dw-p1-sketch {
+  display: inline;
+}
+
+[data-dw-view="board"] :is([data-dw-cabin] rect, .dw-p1-pines) {
+  fill: #f8eed7;
+  stroke: #435452;
+  stroke-width: 2.4px;
+}
+
+.dw-p1-hud {
+  position: absolute;
+  inset: 10px 10px auto 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.dw-p1-tc,
+.dw-p1-ver-tag {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(18, 34, 40, 0.78);
+  color: #fff8e6;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dw-p1-tc {
+  font-family: var(--dw-mono);
+}
+
+.dw-p1-sub {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  padding: 4px 14px;
+  border-radius: 8px;
+  background: rgba(15, 31, 36, 0.84);
+  border: 1px solid rgba(255, 245, 212, 0.35);
+  color: #fff7df;
+  font-size: clamp(14px, 2.8cqi, 17px);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.dw-p1-sub.is-b {
+  border-color: rgba(242, 147, 83, 0.75);
+}
+
+.dw-p1-tracks {
+  position: relative;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+  display: grid;
+  gap: 6px;
+}
+
+.dw-p1-track-row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.56;
+  transition: opacity 0.16s ease;
+}
+
+.dw-p1-track-row.is-active {
+  opacity: 1;
+}
+
+.dw-p1-track-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dw-ink-soft);
+}
+
+.dw-p1-track-lane {
+  position: relative;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--dw-art-track);
+  overflow: hidden;
+}
+
+.dw-p1-pin {
+  position: absolute;
+  top: 1px;
+  width: 7px;
+  height: 7px;
+  background: #ffbc54;
+  border: 1px solid #422c16;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.dw-p1-clip {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.dw-p1-clip-a {
+  background: #176f62;
+}
+
+.dw-p1-clip-b {
+  background: #c85422;
+}
+
+.dw-p1-needle-area {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 54px;
+  right: 10px;
+  pointer-events: none;
+}
+
+.dw-p1-needle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: #d8471c;
+  border-radius: 2px;
+  transform: translateX(-50%);
+}
+
+.dw-p1-needle::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 6px;
+  background: #d8471c;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.dw-p1-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dw-p1-transport {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr);
+  gap: 6px;
+  margin-block: 8px;
+}
+
+[data-demo="p1"] .dw-scrub {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 0 10px;
+  margin-top: 6px;
+}
+
+[data-demo="p1"] .dw-scrub input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+}
+
+.dw-p1-controls > button {
+  flex: 1 1 auto;
+}
+
+.dw-p1-notice, .dw-p1-watched {
+  color: var(--dw-ink-soft);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.dw-p1-form, .dw-p1-notes > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dw-p1-form {
+  border-top: 1px solid var(--dw-border-strong);
+  padding-top: 10px;
+  color: var(--dw-pine);
+  font-weight: 700;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dw-p1-form input {
+  display: block;
+  border: 1px solid var(--dw-border-strong);
+  border-radius: var(--dw-radius-sm);
+  padding: 8px 10px;
+  background: var(--dw-card);
+  color: var(--dw-ink);
+  width: 100%;
+  min-height: 44px;
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 5px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.dw-p1-form input::placeholder {
+  color: var(--dw-ink-soft);
+}
+
+.dw-reader .dw-p1-notes button {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 450px) {
+  .dw-p1-hud {
+    inset: 4px 4px auto;
+  }
+  .dw-p1-sub {
+    bottom: 3px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .dw-p1-transport {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .dw-p1-transport [data-dw-jump] {
+    grid-column: 1 / -1;
+  }
+  .dw-p1-transport button, .dw-p1-versions button {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+  .dw-p1-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   p6 · AgentBench Dual-Version Broken Button + Turn-2 Revision
+   ========================================================================== */
+
+.dw-p6-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dw-p6-mock {
+  border-radius: 12px;
+  border: 1px solid var(--dw-border-strong);
+  background: var(--dw-card);
+  overflow: hidden;
+  transition: max-width 0.2s ease;
+}
+
+.dw-p6-mock.is-mobile {
+  max-width: 310px;
+  margin-inline: auto;
+}
+
+.dw-p6-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  background: var(--dw-surface-warm);
+  border-bottom: 1px solid var(--dw-border);
+  font-size: 11.5px;
+}
+
+.dw-dots {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+.dw-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dw-border-strong);
+}
+
+.dw-p6-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--dw-mono);
+  color: var(--dw-ink-soft);
+}
+
+.dw-p6-vp-tag {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--dw-pine-tint);
+  color: var(--dw-pine);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.dw-p6-body {
+  padding: 12px;
+  overflow: hidden;
+}
+
+.dw-p6-card {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--dw-border);
+  background: var(--dw-bg);
+}
+
+.dw-p6-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.dw-p6-tag {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dw-pine-tint);
+  color: var(--dw-pine);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Visual simulation of B's narrow-screen overflow contained inside mock viewport */
+.dw-p6-mock.is-bug-overflow .dw-p6-tag {
+  background: var(--dw-orange-tint);
+  color: var(--dw-orange-deep);
+  outline: 1.5px dashed var(--dw-orange);
+  transform: translateX(18px);
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader .dw-p6-card p {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--dw-ink-soft);
+}
+
+.dw-p6-card-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dw-p6-drawer {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--dw-pine-tint);
+  border: 1px solid var(--dw-pine);
+}
+
+.dw-p6-drawer strong {
+  display: block;
+  font-size: 13px;
+  color: var(--dw-pine-deep);
+  margin-bottom: 3px;
+}
+
+html[data-theme="dark"] .dw-p6-drawer strong {
+  color: var(--dw-pine);
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader .dw-p6-drawer p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--dw-ink);
+}
+
+.dw-p6-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dw-p6-check-item {
+  padding: 9px 11px;
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+}
+
+.dw-p6-check-item span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--dw-ink-dim);
+}
+
+.dw-p6-check-item b {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--dw-ink);
+}
+
+.dw-p6-check-item[data-dw-state="ok"] {
+  border-color: #1a7a65;
+}
+
+.dw-p6-check-item[data-dw-state="err"],
+.dw-p6-check-item[data-dw-state="warn"] {
+  border-color: var(--dw-orange);
+}
+
+.dw-console {
+  margin-top: 10px;
+  border-radius: var(--dw-radius-sm);
+  overflow: hidden;
+  background: #17242a;
+  color: #dcebe8;
+  font-family: var(--dw-mono);
+  font-size: 12px;
+}
+
+.dw-console-head {
+  padding: 6px 11px;
+  background: #101b20;
+  color: #9bb8b6;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader ul.dw-console-list,
+.dw-reader ul.dw-console-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 11px;
+  display: grid;
+  gap: 5px;
+}
+
+.dw-console-list li {
+  display: flex;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.dw-console-list li span {
+  flex: none;
+  opacity: 0.7;
+}
+
+.dw-console-list li.is-err {
+  color: #ffb191;
+}
+
+.dw-console-list li.is-ok {
+  color: #8ee5cd;
+}
+
+/* The gripper follows the first rejected crate or carries the replacement. */
+.dw-reader .dw-sorter {
+  margin-top: 10px;
+  border-radius: var(--dw-radius-sm);
+}
+
+.dw-sorter [data-dw-gripper],
+.dw-sorter [data-dw-crate] {
+  transition: transform .42s cubic-bezier(.2, .7, .3, 1);
+}
+
+.dw-sorter [data-dw-crate][data-dw-state="err"] [data-dw-box-face] {
+  stroke: #ffd0ac;
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+.low-motion .dw-sorter :is([data-dw-gripper], [data-dw-crate]),
+.low-motion .dw-reader :is([data-demo="p1"], [data-demo-extra="p6-turn2"]) * {
+  transition: none;
+}
+
+.dw-sort-caption {
+  margin-block: 10px;
+  font-size: 14px;
+}
+
+.dw-sort-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dw-pine);
+}
+
+.dw-sort-checks:not(:empty) {
+  margin-top: 12px;
+}
+
+.dw-sort-checks [data-dw-state="err"] {
+  color: var(--dw-orange-deep);
+}
+
+.dw-choice-list {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dw-reader .dw-choice-list .dw-choice-btn {
+  align-content: start;
+  text-align: left;
+}
+
+@container (max-width: 340px) {
+  .dw-choice-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+.dw-choice-btn {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--dw-border-strong);
+  background: var(--dw-card);
+  color: var(--dw-ink);
+  text-align: left;
+  font-weight: 500;
+}
+
+.dw-choice-btn b {
+  font-size: 13px;
+  color: var(--dw-pine);
+}
+
+.dw-choice-btn span {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dw-ink-soft);
+}
+
+.dw-choice-btn:hover {
+  border-color: var(--dw-pine);
+}
+
+.dw-choice-btn[aria-pressed="true"] {
+  border-color: var(--dw-pine);
+  background: var(--dw-pine-tint);
+}
+
+/* ==========================================================================
+   p7 · AgentFlow Studio Task Handoff & Unlock Board
+   ========================================================================== */
+
+.dw-p7-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.dw-p7-card {
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  border-radius: 12px;
+  background: var(--dw-card);
+  border: 1.5px solid var(--dw-pine);
+}
+
+.dw-p7-card.is-locked {
+  border-style: dashed;
+  border-color: var(--dw-border-strong);
+  opacity: 0.84;
+}
+
+.dw-p7-card.is-ready {
+  border-color: var(--dw-orange);
+  box-shadow: 0 0 0 2px var(--dw-orange-tint);
+}
+
+.dw-p7-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dw-p7-step {
+  font-family: var(--dw-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dw-ink-dim);
+}
+
+.dw-p7-card strong {
+  font-size: 15px;
+  color: var(--dw-ink);
+  margin-bottom: 6px;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader p.dw-p7-brief {
+  margin: 0 0 12px;
+  font-size: 12.8px;
+  line-height: 1.55;
+  color: var(--dw-ink-soft);
+  flex: 1 1 auto;
+}
+
+.dw-p7-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dw-p7-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dw-p7-arrow-lbl {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--dw-surface-warm);
+  border: 1px solid var(--dw-border);
+  color: var(--dw-ink-dim);
+  white-space: nowrap;
+}
+
+.dw-p7-link.is-ready .dw-p7-arrow-lbl {
+  background: var(--dw-orange-tint);
+  border-color: var(--dw-orange);
+  color: var(--dw-orange-deep);
+}
+
+.dw-p7-checklist {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+}
+
+.dw-p7-check-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--dw-pine);
+  margin-bottom: 8px;
+}
+
+.dw-p7-check-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dw-check-pill {
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--dw-border-strong);
+  background: var(--dw-surface);
+  color: var(--dw-ink);
+  font-size: 12.5px;
+}
+
+.dw-check-pill[aria-pressed="true"] {
+  background: var(--dw-pine);
+  border-color: var(--dw-pine);
+  color: #fffef9;
+}
+
+html[data-theme="dark"] .dw-check-pill[aria-pressed="true"] {
+  color: #0e1a1b;
+}
+
+.dw-p7-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   p5 · Industrial Time-Series Shift & Header Semantics (3 / 13 / Unknown)
+   ========================================================================== */
+
+.dw-p5-plot-wrap {
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+}
+
+.dw-p5-presets {
+  margin-top: 10px;
+}
+
+.dw-p5-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dw-p5-metrics > div {
+  padding: 8px 11px;
+  border-radius: var(--dw-radius-sm);
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+}
+
+.dw-p5-metrics span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--dw-ink-dim);
+}
+
+.dw-p5-metrics b {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--dw-pine);
+}
+
+.dw-p5-metrics b.is-warn-txt {
+  color: var(--dw-orange-deep);
+}
+
+.dw-p5-segs {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dw-p5-seg {
+  padding: 9px 10px;
+  border-radius: var(--dw-radius-sm);
+  text-align: center;
+  border: 1px solid var(--dw-border);
+}
+
+.dw-p5-seg.is-on {
+  background: var(--dw-card);
+  border-color: var(--dw-pine);
+}
+
+.dw-p5-seg.is-gap {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--dw-surface),
+    var(--dw-surface) 6px,
+    var(--dw-border) 6px,
+    var(--dw-border) 8px
+  );
+}
+
+.dw-p5-seg b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--dw-ink);
+}
+
+.dw-p5-seg span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--dw-ink-soft);
+}
+
+.dw-p5-col-table tr.is-focus td {
+  background: var(--dw-pine-tint);
+}
+
+.dw-unknown {
+  color: var(--dw-orange-deep);
+}
+
+/* ==========================================================================
+   p4 · ChronosLab 14:00 / 14:30 / 15:00 Schedule & Clean Undo
+   ========================================================================== */
+
+.dw-p4-grid {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--dw-card);
+  border: 1px solid var(--dw-border);
+  display: grid;
+  gap: 8px;
+}
+
+.dw-p4-axis {
+  display: flex;
+  justify-content: space-between;
+  padding-left: 52px;
+  font-family: var(--dw-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dw-ink-dim);
+}
+
+.dw-p4-track {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.dw-p4-lbl {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dw-ink-soft);
+}
+
+.dw-p4-lane {
+  position: relative;
+  height: 34px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--dw-surface) 0 calc(12.5% - 1px),
+    var(--dw-border) calc(12.5% - 1px) 12.5%
+  );
+  border: 1px solid var(--dw-border);
+}
+
+.dw-p4-blk {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: left 0.2s ease, background-color 0.2s ease;
+}
+
+.dw-p4-blk.is-busy {
+  background: #466169;
+}
+
+.dw-p4-blk.is-maint {
+  background: #c85725;
+}
+
+.dw-p4-blk.is-task.is-conflict {
+  background: repeating-linear-gradient(
+    -45deg,
+    #b6441d,
+    #b6441d 7px,
+    #973614 7px,
+    #973614 14px
+  );
+}
+
+.dw-p4-blk.is-task.is-ok {
+  background: #167262;
+}
+
+.dw-p4-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dw-p4-ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dw-p4-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--dw-ink-soft);
+}
+
+/* ==========================================================================
+   p3 · Mineradio Mobile Fetch States & 9.7s / 9.8s Lyric Lookahead
+   ========================================================================== */
+
+.dw-p3-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.dw-p3-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--dw-pine-tint);
+  color: var(--dw-pine);
+}
+
+.dw-p3-pill[data-dw-tone="warn"],
+.dw-p3-pill[data-dw-tone="err"] {
+  background: var(--dw-orange-tint);
+  color: var(--dw-orange-deep);
+}
+
+.dw-p3-manual-btn {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+}
+
+.dw-p3-screen {
+  overflow: hidden;
+  margin-top: 10px;
+  padding: 16px 14px;
+  border-radius: 12px;
+  background: #16363b;
+  color: #f4efe0;
+  min-height: 132px;
+  display: grid;
+  align-content: center;
+  gap: 8px;
+}
+
+.dw-p3-lyrics {
+  display: grid;
+  gap: 6px;
+  transition: transform .26s ease;
+}
+
+.dw-p3-lyrics[data-dw-line-idx="0"] { transform: translateY(calc(33.333% + 2px)); }
+@media (prefers-reduced-motion: reduce) {
+  .dw-p3-lyrics { transition: none; }
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader .dw-p3-lyrics p,
+.dw-reader .dw-p3-lyrics p {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(235, 245, 241, 0.56);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.dw-p3-lyrics p span {
+  flex: none;
+  font-family: var(--dw-mono);
+  font-size: 11.5px;
+  opacity: 0.78;
+}
+
+:is(#article, #inside, dialog[data-reader]) .dw-reader .dw-p3-lyrics p.is-active,
+.dw-reader .dw-p3-lyrics p.is-active {
+  background: rgba(242, 165, 82, 0.18);
+  border: 1px solid rgba(242, 165, 82, 0.52);
+  color: #fff6d4;
+  font-weight: 700;
+}
+
+.dw-p3-empty-msg {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(235, 118, 65, 0.18);
+  border: 1px solid rgba(240, 146, 94, 0.55);
+  color: #ffe3ce;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.dw-p3-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.dw-p3-scroll-cnt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dw-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Container-Query & Narrow-Screen Adaptation (270px – 670px)
+   ========================================================================== */
+
+@container (max-width: 480px) {
+  .dw-reader {
+    font-size: 15.5px;
+    line-height: 1.86;
+  }
+
+  .dw-toc {
+    padding: 10px 0 6px 10px;
+    margin-bottom: 18px;
+  }
+
+  .dw-toc-label {
+    margin: 0 0 5px 3px;
+  }
+
+  .dw-toc-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 12px 5px 3px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--dw-border-strong) transparent;
+  }
+
+  .dw-toc-btn {
+    flex: none;
+    min-height: 44px;
+    scroll-snap-align: start;
+    align-items: center;
+    font-size: 12.5px;
+    padding: 5px 10px;
+  }
+
+  .dw-demo {
+    padding: 13px;
+  }
+
+  .dw-p7-board {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-p7-link {
+    padding: 2px 0;
+  }
+
+  .dw-p6-checks,
+  .dw-p5-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-p5-segs {
+    grid-template-columns: 1fr;
+  }
+
+  .dw-scrub {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .dw-scrub b {
+    margin-left: auto;
+  }
+}
+
+@container (max-width: 340px) {
+  .dw-reader {
+    font-size: 15px;
+  }
+
+  .dw-hero-art {
+    padding: 6px;
+  }
+
+  .dw-demo {
+    padding: 11px;
+  }
+
+  .dw-chip,
+  .dw-btn-primary,
+  .dw-btn-soft,
+  .dw-btn-warn {
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+
+  .dw-p4-axis {
+    padding-left: 40px;
+    font-size: 10px;
+  }
+
+  .dw-p4-track {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .dw-p4-lbl {
+    font-size: 11px;
+  }
+
+  .dw-p4-blk {
+    font-size: 10px;
+  }
+
+  .dw-p1-tc,
+  .dw-p1-ver-tag {
+    font-size: 10.5px;
+    padding: 2px 6px;
+  }
+
+  :is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table th,
+  :is(#article, #inside, dialog[data-reader]) .dw-reader table.dw-table td {
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+}
+
+/* Fallback media query for environments without container-query support */
+@media (max-width: 520px) {
+  .dw-p7-board {
+    grid-template-columns: 1fr;
+  }
+  .dw-p6-checks,
+  .dw-p5-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-progress > i,
+  .dw-reader *,
+  .dw-reader *::before,
+  .dw-reader *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

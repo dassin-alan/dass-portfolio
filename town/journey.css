@@ -1,0 +1,87 @@
+/* The room model occupies the canvas between a paper title strip and numbered keys. */
+#panel[data-view=room]{position:fixed;inset:0;width:100%;height:100%;max-height:none;margin:0;border:0;border-radius:0;scrollbar-gutter:auto;background:transparent;box-shadow:none;overflow:hidden}
+#panel[data-view=room]::backdrop{background:transparent;backdrop-filter:none}
+body:has(#panel[open][data-view=room]) :is(#ui,#welcome){visibility:hidden}
+#panel[data-view=room]>header{margin:calc(16px + env(safe-area-inset-top)) auto 0;width:fit-content;max-width:96%;border:0;border-radius:50px;background:#fffef5f5;padding:7px;gap:20px;box-shadow:var(--shadow)}
+#panel[data-view=room] #heading{font-size:clamp(16px,2vw,22px)}
+#panel[data-view=room] #inside{padding:0}
+.room-shelf{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));display:flex;max-width:96%;width:max-content;justify-content:center;gap:6px;flex-wrap:wrap}
+.room-shelf button,.room-pin,#photo-tools button,#first-turn,#run-status{background:#fffdf1;color:#153e38;border:2px solid #fff;border-radius:32px;padding:7px 15px 7px 7px;font-size:14px;box-shadow:0 4px 0 #102e3638,0 8px 15px #152c461f}
+.room-shelf b,.room-pin{background:#135c53;color:#fff;width:29px;height:29px;display:grid;place-content:center;border-radius:50%;font:700 15px Grotesk}
+.room-pin{position:absolute;transform:translate(-50%,-50%);padding:0;height:34px;width:34px;box-shadow:0 2px 8px #102e36a6}
+.room-shelf button:is(:hover,:focus-visible) b,.room-pin:hover{background:#c1471b}
+#panel .doorway{display:flex;justify-content:space-between;gap:9px;padding:13px 15px;border-radius:13px;margin:10px 0;background:#ffdf99;color:#673010;font-size:15px;width:100%}
+#panel .doorway[hidden]{display:none}
+#panel .doorway svg:last-child{margin-left:auto}
+#panel .course{display:grid;justify-content:stretch;gap:5px;width:100%;text-align:left;padding:16px 10px;border-top:1px solid #ccd8d6}
+.course strong{color:#106354;font-size:17px}.course span{font-size:14px;font-weight:500}
+#panel[data-view=proof] #stamp{position:static;margin:6px 0;animation:none}
+.journey h3{font-size:16px;margin:18px 0 9px}
+.journey label{display:flex;align-items:center;gap:10px;margin:11px 0;font-size:14px;font-weight:600}
+.journey input{accent-color:#126456;min-height:20px}
+.trip-options{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.trip-options :is(button,a){padding:9px 15px;font-size:14px;border-radius:22px;background:#e6f0ed;color:#135c53}
+.trip-options [aria-pressed=true]{background:#135c53;color:#fff}
+.finds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.finds small{display:block;font-size:13px;color:#50667c}.finds b{font-size:15px}.finds .won b{color:#ab4814}
+#run-status,#first-turn{position:absolute;left:50%;top:calc(var(--pad) + env(safe-area-inset-top));transform:translateX(-50%);white-space:nowrap;padding:9px 17px;background:#ffecb9;border-color:#fff7da}
+#run-status[hidden],#first-turn[hidden],#photo-tools[hidden]{display:none}
+#photo-tools{position:absolute;bottom:calc(var(--pad) + env(safe-area-inset-bottom));right:var(--pad);display:flex;gap:8px}
+#photo-tools button{padding:9px 18px}
+#photo-tools #capture{color:white;background:#19594c}
+.photograph #ui>:not(#photo-tools){visibility:hidden}
+.photograph #ui{background:none}
+#reader-fallback{font-size:13px;color:#135c53}
+.low-motion *{animation:none!important;transition:none!important}
+.trip-options button:disabled{opacity:.45;cursor:default}
+#ui:has(:is(#first-turn,#run-status):not([hidden])) #toast{top:calc(var(--pad) + env(safe-area-inset-top) + 55px)}
+@media(max-width:900px){
+  #ui:has(:is(#first-turn,#run-status):not([hidden])) #toast{top:calc(125px + env(safe-area-inset-top));max-width:76%;white-space:normal}
+}
+@media(max-width:530px){
+  #ui:has(:is(#first-turn,#run-status):not([hidden])) #toast{top:calc(188px + env(safe-area-inset-top))}
+}
+@media(max-height:480px){
+  #ui:has(:is(#first-turn,#run-status):not([hidden])) #toast{top:108px}
+}
+@media(max-width:900px){
+  #run-status,#first-turn{top:calc(82px + env(safe-area-inset-top));font-size:12px;padding:8px}
+  .room-shelf{bottom:calc(12px + env(safe-area-inset-bottom))}
+  .room-shelf button{font-size:13px;gap:5px;padding:5px 9px 5px 5px}
+  .room-shelf b{width:23px;height:23px;font-size:12px}
+}
+@media(max-width:530px){
+  .room-shelf{display:grid;grid-template-columns:1fr 1fr;width:94%}
+  .room-shelf button{justify-content:flex-start;white-space:nowrap}
+  .room-shelf button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center}
+  .finds{grid-template-columns:1fr}
+  .trip-options :is(button,a){font-size:13px;padding:9px 12px}
+  .room-pin{height:31px;width:31px;font-size:13px}
+  #run-status,#first-turn{top:calc(143px + env(safe-area-inset-top))}
+}
+@media(max-height:480px){
+  #panel[data-view=room]>header{margin-top:4px;padding:3px;gap:10px}
+  .room-shelf{bottom:5px;gap:3px}
+  .room-shelf button{padding:2px 6px 2px 2px;font-size:11px}
+  #run-status,#first-turn{top:63px}
+}
+
+.photograph.clear-photo #photo-tools{visibility:hidden}
+@media(pointer:coarse),(max-width:680px){
+  #touch #home-car{position:absolute;right:max(var(--pad),env(safe-area-inset-right));top:calc(127px + env(safe-area-inset-top));color:#fff;background:#193448d9;box-shadow:var(--shadow);border:1px solid #fff7;border-radius:50%;width:44px;height:44px;pointer-events:auto;touch-action:manipulation}
+  #home-car svg{width:20px;height:20px}
+  #touch #pedals{right:max(var(--pad),env(safe-area-inset-right));grid-template-rows:56px 56px}
+  #touch #steering{left:max(var(--pad),env(safe-area-inset-left))}
+  #pedals button[data-control=KeyB]{grid-column:1/-1;width:100%;background:#152f49e6}
+  #pedals button[data-control=Space]{background:#d9541c;color:white}
+  #pedals button[data-control=ShiftLeft]{color:#2265da}
+  #touch #pedals .down{color:white;background:#147867}
+  #touch #pedals,#touch #steering{transition:opacity .28s}
+  #touch.stationary #pedals:not(:focus-within):not(:active){opacity:.54}
+  #touch.stationary #steering:not(:active){opacity:.56}
+  #touch.stationary #steering:not(:active) span{visibility:hidden}
+  #touch.stationary #pedals:not(:focus-within):not(:active) [data-control=KeyB]{visibility:hidden}
+  .low-motion #touch *{transition:none!important}
+}
+@media(max-width:396px),(max-height:540px){#touch #home-car{top:calc(109px + env(safe-area-inset-top))}}
+@media(max-height:320px){#touch #home-car{top:66px;right:calc(98px + env(safe-area-inset-right))}}
