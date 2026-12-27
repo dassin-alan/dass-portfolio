@@ -1,4 +1,8 @@
-# Dass World · V10
+# Dass World · V11
+
+![驾驶小镇](docs/driving.png)
+
+[工程案例与设计取舍](docs/engineering.md) · [项目来源与贡献范围](PROVENANCE.md) · [持续集成记录](https://github.com/dassin-alan/dass-portfolio/actions/workflows/ci.yml)
 [English](README.md)
 
 从六座建筑进入七篇项目专题和五篇花园手记。可以先驾车到工作室，给一个画面加批注，再切到平面版阅读同一专题。

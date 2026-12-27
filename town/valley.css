@@ -21,6 +21,8 @@
 .letter{line-height:1.86;font-size:clamp(13px,1.06vw,16px);text-align:left}
 .letter b{font:700 clamp(20px,1.66vw,29px)/1.4 Grotesk,var(--cn)}
 .letter p{margin:6px 0 0}
+.letter .walk-home{color:#155546;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.walk-home:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .start-row{margin:7% 0 3%;display:flex;gap:6%;align-items:center;white-space:nowrap;justify-content:center}
 #ignition{background:#db4d20;color:#fff8de;flex:1;padding:13px 8px;font-size:clamp(16px,1.27vw,20px);border-radius:14px;box-shadow:inset 0 2px 0 #ff895a,0 4px 0 #8d3b22,0 8px 10px #793c1730}
 #ignition svg{fill:#ffd574;stroke:#ffd574}

@@ -1,0 +1,41 @@
+name: Publish reviewed site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+  package:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Copy public pages and notices only
+        run: |
+          mkdir published
+          install -D -m 644 site/index.html published/index.html
+          install -D -m 644 site/world.html published/world.html
+          install -D -m 644 THIRD_PARTY_NOTICES.md published/THIRD_PARTY_NOTICES.md
+          install -D -m 644 src/fonts/OFL.txt published/src/fonts/OFL.txt
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: published
+  deploy:
+    needs: package
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

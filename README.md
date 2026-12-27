@@ -1,4 +1,8 @@
-# Dass World · V10
+# Dass World · V11
+
+![Driving toward the studio](docs/driving.png)
+
+**Can a visitor still read a story after the 3D renderer fails?** [Case study and design decisions](docs/engineering.md) · [Project origins](PROVENANCE.md) · [CI runs](https://github.com/dassin-alan/dass-portfolio/actions/workflows/ci.yml)
 [简体中文](README.zh-CN.md)
 
 Drive a small Three.js town, walk into six buildings and explore seven project stories and five garden essays. Try the editing studio, leave a note on a frame, then follow a project into the flat reader.

@@ -19,7 +19,7 @@ export function entrance(){
       <h1 id="greeting">DASS WORLD</h1>
       <div class="ticket"><i></i>欢迎来到我的山谷<i></i></div>
       <div class="letter"><b>嗨，我是 Dass。</b>
-      <p>我用 AI 做项目，也用自己的项目给 AI 出题。<br><span>开过这座桥，右边的研究所藏着一道错题。<br></span>车钥匙给你，去试试吧。</p></div>
+      <p>我用 AI 做项目，也用自己的项目给 AI 出题。<br><span>开过这座桥，右边的研究所藏着一道错题。<br></span>拿上车钥匙，或<a class="walk-home" href="index.html">切换到平面版</a>。</p></div>
       <div class="start-row"><button id="ignition">${icon('boost')}发动引擎</button><button id="skip">直接看作品 ${icon('arrow')}</button></div>
     </section>
   </div>`
