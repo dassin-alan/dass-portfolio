@@ -1,3 +1,4 @@
+import {mountExhibits} from './exhibits.mjs'
 import {mountNote,noteTools} from './note.mjs'
 import {stamp} from './stamps.mjs'
 import {readerHTML,mountReader} from './reader.mjs'
@@ -193,3 +194,4 @@ gallery();
 markLocation();
 
 routes.start()
+mountExhibits(document.getElementById('exhibits'),library.exhibits)

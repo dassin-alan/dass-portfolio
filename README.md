@@ -1,5 +1,7 @@
 # Dass World · V11
 
+[Read the six engineering cases](site/index.html#works) in the offline reader or open the project directory in town. The AI lab, research institute, library, arcade and home also carry related cases. Each includes a failure, its mechanism, a reproduction command and a reviewed source link. See [shared data](src/exhibits.json).
+
 ![Driving toward the studio](docs/driving.png)
 
 **Can a visitor still read a story after the 3D renderer fails?** [Case study and design decisions](docs/engineering.md) · [Project origins](PROVENANCE.md) · [CI runs](https://github.com/dassin-alan/dass-portfolio/actions/workflows/ci.yml)

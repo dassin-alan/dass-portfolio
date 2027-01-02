@@ -29,6 +29,26 @@ async function frame(selector, label) {
 try {
   await open('site/index.html')
   assert.ok(await page.locator('a[href*="world.html"]').count())
+  for (const width of [390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({width, height: 844})
+    const summaries = page.locator('#exhibits summary')
+    assert.equal(await summaries.count(), 6)
+    for (const summary of await summaries.all()) {
+      await summary.focus()
+      await page.keyboard.press('Enter')
+      const active = page.locator('#exhibits details[open]')
+      assert.equal(await active.count(), 1)
+      assert.equal(await active.evaluate(el => el.scrollWidth <= el.clientWidth + 1), true)
+      const link = active.locator('article a')
+      assert.match(await link.getAttribute('href'), /^https:\/\/github\.com\/dassin-alan\/[a-z-]+$/)
+      await active.locator('article button').focus()
+      await page.keyboard.press('Enter')
+      assert.equal(await active.count(), 0)
+      assert.ok(await summary.evaluate(el => document.activeElement === el))
+    }
+    console.log('PASS casebook keyboard and content width', width)
+  }
+  await page.setViewportSize({width: 960, height: 600})
   await open('site/world.html?lite=1')
   const ready = () => page.waitForSelector('body[data-ready="true"]', {state:'attached'})
   await ready()
@@ -41,6 +61,8 @@ try {
   for (let i = 0; i < 6; ++i) {
     await hit('#radar')
     await hit('.index [data-place="' + i + '"]')
+    if (i === 1) assert.equal(await page.locator('#inside .casebook summary').count(), 2)
+    if (i === 3) assert.equal(await page.locator('#case-agentdeck').count(), 1)
     await hit('[data-room]')
     await page.locator('.room-shelf [data-spot]').first().waitFor()
     if (i === 1) {

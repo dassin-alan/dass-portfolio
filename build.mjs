@@ -15,7 +15,7 @@ const script=await build({
 const font = readFileSync(join(root,'src/fonts/SpaceGrotesk-Bold.woff2')).toString('base64');
 const page=src('template.html')
  .replace('<!--FONT-LICENSE-->',()=> '<!--\n'+src('fonts/OFL.txt')+'\n-->')
- .replace('/*STYLE*/',()=>[src('style.css').replace('FONT_BASE64',font),src('reader.css'),src('folio.css')].join('\n'))
+ .replace('/*STYLE*/',()=>[src('style.css').replace('FONT_BASE64',font),src('reader.css'),src('folio.css'),src('exhibits.css')].join('\n'))
  .replace('/*CONTENT*/',()=>entries.replace(/</g,'\\u003c'))
  .replace('/*CODE*/',()=>script.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))
 mkdirSync(join(root,'site'),{recursive:true});

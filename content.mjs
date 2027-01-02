@@ -22,6 +22,18 @@ export function validate(projects,notes) {
   }
   if(linked.size!==4)throw Error('Missing related notes')
 }
+export function validateExhibits(exhibits) {
+  const allowed = new Set(['agentdeck','chronoslab','worldcheck','txnforge','research-workflow','dass-portfolio'])
+  for (const item of exhibits) {
+    if (!allowed.delete(item.repo)) throw Error('Unknown or repeated exhibit')
+    if (!Number.isInteger(item.place) || item.place < 0 || item.place > 5) throw Error('Unknown place')
+    for (const field of ['title','question','setup','failure','design','result','command']) {
+      if (typeof item[field] !== 'string' || !item[field].trim() || /[<>]|https?:/i.test(item[field]))
+        throw Error('Invalid exhibit field ' + field)
+    }
+  }
+  if (allowed.size) throw Error('Missing exhibit')
+}
 export function loadLibrary(){
   const projects=JSON.parse(read('src/projects.json'))
   const notes=sections(read('content/garden.md'))
@@ -29,7 +41,9 @@ export function loadLibrary(){
   const profile=read('content/about.md')
   const about=profile.split('## 关于我\n')[1].split('\n## ')[0].trim().split('\n\n')
   const now=profile.split('## 近况 · ')[1].split('\n\n').slice(0,2)
-  const data=JSON.stringify({projects,notes,about,now})
+  const exhibits=JSON.parse(read('src/exhibits.json'))
+  validateExhibits(exhibits)
+  const data=JSON.stringify({projects,notes,about,now,exhibits})
   if(/file:|obsidian:|[A-Z]:[\\/]|工作日记[\\/]|^---|https?:|仅本地|OneDrive/i.test(data))throw Error('Check public inputs')
   return data.replace(/</g,'\\u003c')
 }

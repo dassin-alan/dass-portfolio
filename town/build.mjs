@@ -26,7 +26,7 @@ const bundle=await build({
   absWorkingDir:process.cwd(),stdin:{contents:main,resolveDir:process.cwd(),sourcefile:'main.js'},bundle:true,charset:'utf8',minify:true,format:'iife',target:'es2022',write:false,
   define:{ PORTFOLIO:data }
 })
-const css=(read('style.css')+'\n'+read('tour.css')+'\n'+read('valley.css')+'\n'+read('journey.css')+'\n'+read('walk.css')+'\n'+read('../src/reader.css')+'\n'+read('../src/folio.css')).replace('INLINE_FONT',()=>readFileSync('../src/fonts/SpaceGrotesk-Bold.woff2').toString('base64'))
+const css=(read('style.css')+'\n'+read('tour.css')+'\n'+read('valley.css')+'\n'+read('journey.css')+'\n'+read('walk.css')+'\n'+read('../src/reader.css')+'\n'+read('../src/folio.css')+'\n'+read('../src/exhibits.css')).replace('INLINE_FONT',()=>readFileSync('../src/fonts/SpaceGrotesk-Bold.woff2').toString('base64'))
 const out=read('world.html').replace('/*CSS*/',()=>css).replace('/*SCRIPT*/',()=>bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))
   .replace('<!--LICENSE-->',()=>'<!--\n'+read('node_modules/three/LICENSE')+read('../src/fonts/OFL.txt')+'\n-->')
 const dest=endurance?'checks/endurance.html':lab?'checks/lab.html':check?'checks/route.html':'../site/world.html'
