@@ -1,0 +1,22 @@
+.casebook{container-type:inline-size;margin:28px 0 42px;color:var(--ink);text-align:left;line-height:1.6}
+.casebook h3{font-size:1.08rem;margin:0 0 10px}
+.casebook details{border-top:1px solid var(--line,#c7d3d8);scroll-margin-top:96px}
+.casebook details:last-of-type{border-bottom:1px solid var(--line,#c7d3d8)}
+.casebook summary{cursor:pointer;display:grid;grid-template-columns:clamp(208px,28%,330px) 1fr 1.4em;align-items:center;gap:14px;padding:19px 4px;list-style:none;scroll-margin-top:96px}
+.casebook summary::-webkit-details-marker{display:none}
+.casebook summary:after{content:'+';font:22px/1 Grotesk,Arial;color:var(--blue)}
+.casebook details[open] summary:after{content:'−'}
+.casebook summary:is(:hover,:focus-visible),.casebook details[open] summary{color:var(--blue)}
+.casebook small{color:var(--soft,#485e70);font:700 .89rem/1.5 Grotesk,Arial;white-space:pre-wrap}
+.casebook strong{font-size:1.03rem;line-height:1.6}
+.casebook article{max-width:39rem;margin:0 auto;padding:2px 4px 26px;overflow-wrap:anywhere}
+.casebook h4{font-size:.95rem;margin:22px 0 6px}
+.casebook p{font-size:1rem;line-height:1.92;margin:0}
+.casebook code{display:block;white-space:pre-wrap;background:var(--wash,#eaf0f3);color:var(--ink);padding:14px;border-radius:8px;margin-bottom:16px}
+.casebook a,.casebook button{display:inline-block;color:var(--blue);font:inherit;font-size:.95rem;padding:10px 0;margin-right:20px;cursor:pointer;border:none;background:transparent;text-decoration:underline;text-underline-offset:.24em}
+.casebook :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@container (max-width:660px){
+ .casebook summary{grid-template-columns:1fr 20px;gap:4px 14px;padding:15px 1px}
+ .casebook small{grid-column:1/-1}
+ .casebook article{padding-inline:1px}
+}

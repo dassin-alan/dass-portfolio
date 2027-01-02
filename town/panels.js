@@ -1,3 +1,4 @@
+import {mountExhibits} from '../src/exhibits.mjs'
 import {interior} from './interiors.js'
 import {mountNote,noteTools} from '../src/note.mjs'
 import {readBookmark} from '../src/travel.mjs'
@@ -150,6 +151,8 @@ export function panels(opts){
       html='<button class="doorway" data-tab="races">参加驾驶挑战 '+icon('arrow')+'</button>'+html+opts.book.render(opts.paint())+opts.tour.journalHTML()
     }
     inside.innerHTML=html
+    if(key==='place')mountExhibits(inside,PORTFOLIO.exhibits,+id)
+    if(key==='projects')mountExhibits(inside,PORTFOLIO.exhibits)
     if($('query'))finder(current,find,safe)
     if(first)panel.showModal()
     opts.onView(key,id)

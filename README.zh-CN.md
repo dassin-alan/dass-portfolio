@@ -1,5 +1,7 @@
 # Dass World · V11
 
+打开离线[作品目录](site/index.html#works)或进入小镇的作品面板，可读六篇工程案例。研究所收录排程和材料实验，AI 实验室讲任务签收，图书馆讲事务，游戏厅讲空间通行，小屋讲画布故障。两种阅读方式使用[同一份内容](src/exhibits.json)。
+
 ![驾驶小镇](docs/driving.png)
 
 [工程案例与设计取舍](docs/engineering.md) · [项目来源与贡献范围](PROVENANCE.md) · [持续集成记录](https://github.com/dassin-alan/dass-portfolio/actions/workflows/ci.yml)
